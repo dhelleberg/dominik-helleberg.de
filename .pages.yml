@@ -1,0 +1,43 @@
+media:
+  input: public/uploads
+  output: /uploads
+content:
+  - name: notes
+    label: Notes
+    type: collection
+    path: src/content/notes
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    subfolders: false
+    view:
+      fields: [date, body, draft]
+      primary: date
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: body, label: Note, type: text, required: true }
+      - { name: image, label: Photo, type: image }
+      - { name: alt, label: Photo description, type: string }
+      - { name: title, label: Optional title, type: string }
+      - { name: date, label: Date, type: date, required: true, options: { time: true } }
+      - { name: draft, label: Keep as draft, type: boolean, default: false }
+  - name: posts
+    label: Articles
+    type: collection
+    path: src/content/posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    subfolders: false
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: body, label: Article, type: rich-text, required: true }
+      - { name: summary, label: Short description, type: text }
+      - { name: image, label: Cover, type: image }
+      - { name: alt, label: Cover description, type: string }
+      - { name: tags, label: Topics, type: string, list: true }
+      - { name: date, label: Date, type: date, required: true, options: { time: true } }
+      - { name: draft, label: Keep as draft, type: boolean, default: false }
+      - { name: source, label: Original URL (imported posts only), type: string, hidden: true }

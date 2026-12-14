@@ -1,0 +1,51 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import Social from '../components/Social.astro';
+import { dateLabel, excerpt, link, published, titleOf } from '../lib/writing';
+import { latest, profile } from '../lib/mastodon';
+const [entries, statuses] = await Promise.all([published(), latest()]);
+---
+<Page>
+  <section class="hero">
+    <div>
+      <h1>Hi, I’m Dominik<span aria-hidden="true">_</span></h1>
+      <p>Software developer and tinkerer. I write about code, electronics, and the occasional RC plane. When I’m away from the keyboard, I like to run.</p>
+      <Social/>
+    </div>
+    <div class="plot" aria-hidden="true">
+      <img src="/knot.webp" width="450" height="340" alt=""/>
+      <i></i><i></i><i></i><i></i>
+    </div>
+  </section>
+  <section>
+    <div class="section-head">
+      <h2>Latest writing</h2>
+      <a href="/archive/">View archive <Icon name="arrow" size={17}/></a>
+    </div>
+    {entries.slice(0,3).map(entry => {
+      const tag = entry.data.tags?.find(t => t !== 'misc');
+      const topic = tag === 'Smarthome' ? 'Smart home' : tag === 'R/C' ? 'RC' : tag;
+      return <a class="entry" href={link(entry)}>
+        <time datetime={entry.data.date.toISOString()}>{dateLabel(entry.data.date)}</time>
+        <div>
+          <h3>{titleOf(entry)}</h3>
+          {entry.collection === 'notes' && <p>{excerpt(entry)}</p>}
+        </div>
+        <span class="topic">{topic || (entry.collection === 'notes' ? 'Note' : '')}</span>
+        <Icon name="arrow" size={19}/>
+      </a>
+    })}
+  </section>
+  <section class="timeline">
+    <div class="section-head">
+      <h2>On Mastodon</h2>
+      <a href={profile}>@_cirrus_ <Icon name="external" size={15}/></a>
+    </div>
+    {statuses.map(status => <a class="status" href={status.url}>
+      <time datetime={status.date.toISOString()}>{dateLabel(status.date)}</time>
+      <p>{status.text}</p><Icon name="external" size={17}/>
+    </a>)}
+    {!statuses.length && <a class="fallback" href={profile}>Read the latest posts on Mastodon ↗</a>}
+  </section>
+</Page>

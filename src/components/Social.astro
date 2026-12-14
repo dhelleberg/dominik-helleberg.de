@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import {profile} from '../lib/mastodon';
+---
+<div class="social">
+  <a rel="me" href="https://github.com/dhelleberg"><Icon name="github" size={20}/> GitHub <Icon name="external" size={14}/></a>
+  <a rel="me" href={profile}><Icon name="mastodon" size={21}/> Mastodon <Icon name="external" size={14}/></a>
+</div>

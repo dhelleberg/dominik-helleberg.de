@@ -1,0 +1,40 @@
+---
+import Page from '../layouts/Page.astro';
+import {published, dateLabel, titleOf, link} from '../lib/writing';
+const entries = await published();
+const years = Map.groupBy(entries, entry => entry.data.date.toLocaleDateString('en-GB',{year:'numeric', timeZone:'Europe/Berlin'}));
+---
+<Page title="Archive">
+  <section class="inner archive">
+    <h1>Archive<span>.</span></h1>
+    <input type="search" aria-label="Search writing" placeholder="Search titles, years and topics…" hidden/>
+    <p id="count" aria-live="polite">{entries.length} entries</p>
+    {Array.from(years).map(([year, items]) => <section>
+      <h2>{year}</h2>
+      {items.map(item => <a class="row" href={link(item)} data-key={[year, titleOf(item), ...item.data.tags || []].join(' ').toLowerCase()}>
+        <time datetime={item.data.date.toISOString()}>{dateLabel(item.data.date, false)}</time>
+        <strong>{titleOf(item)}</strong>
+        <span>{item.data.tags?.[0] || (item.collection==='notes' ? 'Note' : '')}</span>
+      </a>)}
+    </section>)}
+  </section>
+  <script>
+    const search = document.querySelector('input')!;
+    const count = document.getElementById('count')!;
+    search.hidden = false;
+    function filter() {
+      const term = search.value.toLowerCase().trim();
+      let total = 0;
+      for(const row of document.querySelectorAll<HTMLElement>('.row')) {
+        row.hidden = !row.dataset.key!.includes(term);
+        if(!row.hidden) total++;
+      }
+      for(const group of document.querySelectorAll<HTMLElement>('.archive section')) {
+        group.hidden = !group.querySelector('.row:not([hidden])');
+      }
+      count.textContent = total === 0 ? 'No matching entries. Try another title, year or topic.' : total + (total === 1 ? ' entry' : ' entries');
+    }
+    search.addEventListener('input',filter);
+    window.addEventListener('pageshow',filter);
+  </script>
+</Page>

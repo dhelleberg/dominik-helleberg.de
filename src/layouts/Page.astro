@@ -1,0 +1,34 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+const {title, description = 'Personal website of Dominik Helleberg. Notes on software, electronics and life outside the terminal.'} = Astro.props;
+const pageTitle = title ? title + ' · Dominik Helleberg' : 'Dominik Helleberg';
+const nav = [['Home','/'],['Archive','/archive/'],['About','/about/']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content={description}/>
+  <title>{pageTitle}</title>
+  <link rel="icon" href="/favicon.svg"/>
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/>
+  <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Dominik Helleberg"/>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="/"><img src="/favicon.svg" width="26" height="26" alt=""/>Dominik Helleberg</a>
+    <nav aria-label="Main">
+      {nav.map(([label, href]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page':undefined}>{label}</a>)}
+      <a class="feed" href="/rss.xml" title="RSS feed" aria-label="RSS feed"><Icon name="rss" size={18}/></a>
+    </nav>
+  </header>
+  <main id="main"><slot/></main>
+  <footer>
+    <span>© {new Date().getFullYear()} Dominik Helleberg</span>
+    <a href="/rss.xml"><Icon name="rss" size={15}/> RSS feed</a>
+  </footer>
+</body>
+</html>

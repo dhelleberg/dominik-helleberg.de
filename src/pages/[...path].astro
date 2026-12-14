@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import { published, titleOf, link, dateLabel, excerpt, type Entry } from '../lib/writing';
+export async function getStaticPaths() {
+  const entries = await published();
+  return entries.map((entry,i) => ({
+    params:{ path: link(entry).slice(1,-1) },
+    props:{ entry, older:entries[i+1], newer:entries[i-1] },
+  }));
+}
+interface Props { entry: Entry; older?: Entry; newer?: Entry }
+const {entry, older, newer} = Astro.props;
+const {Content} = await render(entry);
+const {date, tags, image, alt} = entry.data;
+---
+<Page title={titleOf(entry)} description={excerpt(entry)}>
+  <article class="inner prose">
+    <a class="back" href="/archive/">← Archive</a>
+    <h1>{titleOf(entry)}</h1>
+    <div class="meta"><time datetime={date.toISOString()}>{dateLabel(date)}</time>{tags?.map(tag => <span>{tag}</span>)}</div>
+    {image && <img src={image} alt={alt || ''}/>}
+    <Content/>
+    <nav class="adjacent" aria-label="Other posts">
+      {older && <a href={link(older)}>← {titleOf(older)}</a>}
+      {newer && <a href={link(newer)}>{titleOf(newer)} →</a>}
+    </nav>
+  </article>
+</Page>
