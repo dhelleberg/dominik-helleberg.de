@@ -1,0 +1,27 @@
+# Website decisions
+
+Agreed on 14 December 2026. See the [operating guide](../README.md) and [migration report](migration.md).
+
+## Static Astro
+
+The public site must work on an ordinary file host. Astro renders HTML at build time. Reading an article requires no application server, database, or JavaScript. Keep the public output portable and serve it at the root of a domain.
+
+Hugo could run standalone JavaScript demos too. Astro fits the planned Three.js experiments because the templates, build-time integrations and browser components can share TypeScript and npm tooling. The cost is maintaining Node and a lockfile. Use plain CSS and local fonts. Add Three.js only when there is a demo. Keep it in a dedicated route or component and load it on demand. Reserve MDX for articles needing embedded components.
+
+## Pages CMS and Markdown
+
+A phone browser should be enough to publish a note with a photo. [Pages CMS](https://pagescms.org/docs/how-it-works/) writes Markdown and media to GitHub. Its hosted editor needs repository access. The files remain editable locally if that service goes away. A save triggers a build, so publication takes time. Unsaved browser drafts are device-specific.
+
+[EmDash](https://docs.emdashcms.com/concepts/architecture/) would provide a richer editorial workflow and immediate publishing, but its admin and API need a runtime, persistent database and media storage. Operating it separately from a static site would add another deployment and synchronization step.
+
+## One archive, two ways to write
+
+Keep longer articles and short, optionally untitled notes in separate collections. Show them together by date and provide one RSS feed. Only show notes when real notes exist. Preserve historical publication dates, post paths, tags, local images and source URLs from WordPress and Blogger. Keep the importer separate from the build. Publishing must still work when those services disappear.
+
+## Display Mastodon posts only
+
+Read recent public original posts by [@_cirrus_](https://mastodon.social/@_cirrus_) at build time and link back. Exclude replies, boosts and non-public posts. Do not copy them into the archive, RSS or Git. Render plain text, respect content warnings, and make no requests to Mastodon from visitors' browsers. If fetching fails, retain the profile link. Edits and deletions appear after a refresh.
+
+## Deployment defaults
+
+Use GitHub Actions for builds and scheduled feed refreshes. GitHub Pages is the example host. The owner still chooses the live host and configures DNS. Keep the old blog subdomain pointing at a host that redirects its dated URLs before retiring WordPress. A new hostname alone cannot preserve incoming links.

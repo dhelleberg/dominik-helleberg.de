@@ -1,0 +1,8 @@
+---
+title: "The next generation... fragmentation?"
+date: "2008-08-15T08:06:00.004+01:00"
+source: "https://helleberg.blogspot.com/2008/08/next-generation-fragmentation.html"
+tags: ["Java", "web 2.0"]
+---
+
+A lot of people argue about JME fragmentation. And about JME, Symbian, Windows Mobile development in general. Too complex, too time-consuming, too fragmented. I agreed. And it seems like most of the people are looking for Web-style, Widgets like solutions for this. I support that "hype", but only to a certain extend. No doubt, it's nearly 10 times easier building a User Interface on a capable(!) browser using XHTML, SVG, ECMA script, rather then using the paint(Graphics g) Method in JME. Agreed. But when it comes to questions like: "How do I get the GPS-location in the browser-based application?" it's getting interesting.... Currently everyone wants to introduce his own [solution in that space](https://wiki.mozilla.org/Mobile/DeviceAPIs). Gears (from Google), Mozilla, LocationAware, OMTP, W3C, OpenAjax Alliance, just to mention a few examples. That's fragmentation at it's best. When people talk about fragmentation in the JME space, they usually mean that there are different APIs available on different devices and that the APIs behave differently (due to bugs or bad Spec). What is currently happening in the "browser-world" is even worse. They will have the same problems like JME (bugs, availablility of APIs cross devices) PLUS they don't even have consistent APIs yet. I hope that people start recognize this, and feed their proposals into a standardisation body to get a consistent API out as soon as possible...
