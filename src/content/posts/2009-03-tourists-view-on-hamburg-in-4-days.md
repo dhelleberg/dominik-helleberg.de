@@ -11,4 +11,12 @@ Second day we visited the [Miniaturwunderland](http://www.miniatur-wunderland.de
 I can really recommend Hamburg, it's worth spending some days there. The northern people of germany are very different and I like their style ;)\
 Finnally some pictures... enjoy...
 
-[![](/archive-media/86c059b85d57ee0419a4.jpg)](/archive-media/c1e6e4e9a21011c2433e.jpg)[![](/archive-media/4d113a98d39db971593a.jpg)](/archive-media/7adc674dc7a0b6f21763.jpg)[![](/archive-media/bb2a08282340670fddb7.jpg)](/archive-media/315ff9146c4f078927e8.jpg)[![](/archive-media/b4aecb8c90be57231f00.jpg)](/archive-media/730fdfd719353c3461fb.jpg)[![](/archive-media/5a1f63b9b0ef8051b80f.jpg)](/archive-media/e9540be8a0337fb8963c.jpg)
+[![](/archive-media/86c059b85d57ee0419a4.jpg)](/archive-media/c1e6e4e9a21011c2433e.jpg)
+
+[![](/archive-media/4d113a98d39db971593a.jpg)](/archive-media/7adc674dc7a0b6f21763.jpg)
+
+[![](/archive-media/bb2a08282340670fddb7.jpg)](/archive-media/315ff9146c4f078927e8.jpg)
+
+[![](/archive-media/b4aecb8c90be57231f00.jpg)](/archive-media/730fdfd719353c3461fb.jpg)
+
+[![](/archive-media/5a1f63b9b0ef8051b80f.jpg)](/archive-media/e9540be8a0337fb8963c.jpg)

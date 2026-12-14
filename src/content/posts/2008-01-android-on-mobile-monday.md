@@ -7,7 +7,9 @@ tags: ["android", "Google"]
 
 I joined the android part of the [mobile monday](http://www.mobile-monday.de/) in munich this week.
 
-[![](/archive-media/16c8ff11244c1ab6c8da.jpg)](/archive-media/a20ca2c02f422412ef60.jpg)Nothing really suprising happened there, but I collected some facts from the Q/A which might be interesting for you.
+[![](/archive-media/16c8ff11244c1ab6c8da.jpg)](/archive-media/a20ca2c02f422412ef60.jpg)
+
+Nothing really suprising happened there, but I collected some facts from the Q/A which might be interesting for you.
 
 * A new SDK is on the way with a complete new User Interface
 * The first mobile will have a H-VGA display

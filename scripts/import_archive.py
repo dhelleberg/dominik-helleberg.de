@@ -134,6 +134,9 @@ def convert(soup, paths, files, missing):
     md = markdownify(str(soup).replace("\xa0", " "), heading_style="ATX", escape_misc=False, newline_style="BACKSLASH")
     md = re.sub(r"(?:\\[ \t]*\n\s*){2,}", "\n\n", md)
     md = re.sub(r"\\\s*(?=\n\n|\Z)", "", md)
+    # Do not let sentence-ending exclamation marks turn a linked thumbnail into a nested image.
+    md = re.sub(r"(?<=\S)(?=\[!\[)", "\n\n", md)
+    md = re.sub(r"(\]\(/archive-media/[^)]+\))(?=[a-zA-Z])", r"\1\n\n", md)
     return re.sub(r"\n{3,}", "\n\n", md).strip()
 
 
