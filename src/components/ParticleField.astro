@@ -1,0 +1,122 @@
+<div class="field" aria-hidden="true">
+  <canvas></canvas>
+  <noscript><img src="/particles.svg" alt=""/></noscript>
+</div>
+
+<style>
+  .field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background: radial-gradient(ellipse 42% 63% at 75% 48%, #124a8f30, transparent);
+    mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
+  }
+  canvas, img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mask-image: linear-gradient(90deg, #0006, #0005 39%, #000 65%, #000 93%, transparent);
+  }
+  @media (max-width: 720px) {
+    canvas, img {
+      mask-image: linear-gradient(165deg, #0005, #0004 63%, #000c);
+    }
+  }
+</style>
+
+<script>
+  import { advance, colors, radii, scatter, type Point } from '../lib/particles';
+
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const canvas = hero.querySelector('canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let width = 0, height = 0;
+  let points: ReturnType<typeof scatter> = [];
+  let visible = false, frame = 0, last = 0;
+  let pointer: Point | undefined;
+
+  // Listen on the entire section, including the text and the links above the canvas.
+  function track(event: PointerEvent) {
+    if (reduced.matches || !event.isPrimary) return;
+    const box = hero.getBoundingClientRect();
+    pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+  }
+  function release() { pointer = undefined; }
+  hero.addEventListener('pointerenter', track);
+  hero.addEventListener('pointermove', track);
+  hero.addEventListener('pointerleave', release);
+  hero.addEventListener('pointercancel', release);
+  hero.addEventListener('pointerup', event => { if (event.pointerType === 'touch') release(); });
+  window.addEventListener('blur', release);
+
+  function draw(dt: number) {
+    ctx.clearRect(0, 0, width, height);
+    const paths = colors.map(() => new Path2D());
+    const trails = colors.map(() => new Path2D());
+    // Bound the integration step even when a frame is delayed.
+    const steps = Math.ceil(dt * 90);
+    for (const p of points) {
+      for (let i = 0; i < steps; i++) advance(p, dt / steps, width, height, pointer);
+      const x = p.x + p.dx, y = p.y + p.dy;
+      const speed = Math.hypot(p.vx, p.vy);
+      const level = Math.min(colors.length - 1, p.level + Math.floor(speed / 145));
+      if (speed > 40) {
+        trails[level].moveTo(x, y);
+        trails[level].lineTo(x - p.vx * 0.045, y - p.vy * 0.045);
+      }
+      const path = paths[level];
+      path.moveTo(x, y);
+      path.lineTo(x + 0.01, y);
+    }
+    ctx.lineCap = 'round';
+    paths.forEach((path, i) => {
+      ctx.strokeStyle = colors[i];
+      ctx.globalAlpha = 0.5;
+      ctx.lineWidth = radii[i];
+      ctx.stroke(trails[i]);
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = radii[i] * 2;
+      ctx.stroke(path);
+    });
+  }
+
+  function tick(now: number) {
+    if (now - last >= 1000 / 30 - 1) {
+      draw(Math.min(now - last, 60) / 1000);
+      last = now;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    if (reduced.matches || !visible || document.hidden) release();
+    if (!visible || document.hidden || !points.length) return;
+    last = performance.now();
+    draw(0);
+    if (!reduced.matches) frame = requestAnimationFrame(tick);
+  }
+  new ResizeObserver(() => {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const scale = Math.min(2, devicePixelRatio);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    points = scatter(width, height);
+    update();
+  }).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(hero);
+  reduced.addEventListener('change', () => {
+    points = scatter(width, height);
+    update();
+  });
+  document.addEventListener('visibilitychange', update);
+</script>

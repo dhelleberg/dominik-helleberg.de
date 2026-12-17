@@ -55,11 +55,13 @@ header nav a { padding: 8px 0 }
 .feed { display: flex; align-items: center }
 .feed::before { content:''; height:18px; width:1px; margin-right:28px; background:var(--line) }
 .hero {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  position: relative;
+  isolation: isolate;
+  display: flex;
   align-items: center;
-  gap: 3%;
+  min-height: clamp(350px, 40vw, 430px);
   padding: 48px 0 50px;
+  text-shadow: 0 0 5px var(--bg), 0 0 12px var(--bg);
 }
 .hero h1 { font-size: clamp(2.7rem,5.25vw,4.14rem); line-height: 1.09; letter-spacing: -.063em; font-weight: 660 }
 .hero h1 span { margin-left: .045em; font-weight: 600 }
@@ -124,7 +126,7 @@ footer a { font-size: inherit }
   .brand img { width: 22px }
   header nav { gap: 17px; font-size: .9rem }
   .feed::before { display:none }
-  .hero { grid-template-columns: 1fr; gap: 24px; padding: 42px 0 28px }
+  .hero { min-height: 0; padding: 52px 0 }
   .hero h1 { font-size: clamp(2.35rem,10.8vw,3.5rem) }
   .hero p { max-width: none; font-size: 1.025rem }
   .section-head { padding: 28px 0 22px }
