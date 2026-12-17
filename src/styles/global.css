@@ -16,7 +16,7 @@
   --text: #b0b9c3;
   --muted: #939fae;
   --line: #262d34;
-  --accent: #61eac3;
+  --accent: #69b4ff;
   --mono: 'Plex Mono', monospace;
 }
 * { box-sizing: border-box }
@@ -64,24 +64,6 @@ header nav a { padding: 8px 0 }
 .hero h1 { font-size: clamp(2.7rem,5.25vw,4.14rem); line-height: 1.09; letter-spacing: -.063em; font-weight: 660 }
 .hero h1 span { margin-left: .045em; font-weight: 600 }
 .hero p { font-size: clamp(1.05rem,1.58vw,1.18rem); line-height: 1.73; color: var(--text); max-width: 475px; margin: 22px 0 30px; letter-spacing: -.012em; text-wrap: pretty }
-.plot {
-  position: relative; display:grid; place-items:center;
-  background: radial-gradient(ellipse, #1d5e562a, transparent 70%);
-}
-.plot::before {
-  content: ''; position: absolute; inset:0;
-  background-image: radial-gradient(#52646b 1px, transparent 1px);
-  background-size: 19px 19px; background-position: center;
-  mask-image: radial-gradient(ellipse, #000 0%, #0009 56%, transparent 85%);
-}
-.plot img { width: 100%; position: relative }
-.plot i { position:absolute; width:11px; height:11px; color:#4f716e }
-.plot i::before, .plot i::after { content:'';position:absolute;inset:5px 0; background:currentColor }
-.plot i::after { transform:rotate(90deg) }
-.plot i:nth-of-type(odd) { left: 3% }
-.plot i:nth-of-type(even) { right: 3% }
-.plot i:nth-of-type(-n+2) { top: 9% }
-.plot i:nth-of-type(n+3) { bottom: 9% }
 .social { flex-wrap: wrap; gap: 28px }
 .social a, footer a, .section-head a { gap: 8px; font-size: .95rem; font-weight: 530; letter-spacing: -.01em }
 .social a svg:last-child { color: var(--muted); margin-left: -4px }
@@ -97,7 +79,7 @@ header nav a { padding: 8px 0 }
 .entry:hover svg,.status:hover svg { color: inherit; transform: translateX(3px) }
 .meta, time, .topic { font: .86rem/1.6 var(--mono); color: var(--muted) }
 .topic { font-size: .82rem; color: #a4afbd }
-.topic:not(:empty)::before { content:'#'; color: #689e94; margin-right: 2px }
+.topic:not(:empty)::before { content:'#'; color: #689acb; margin-right: 2px }
 .meta { flex-wrap: wrap; gap: 3px 11px; margin-bottom: 6px }
 .meta span { color: var(--accent) }
 .meta span::before { content: '·'; margin-right: 11px; color: var(--muted) }
@@ -145,7 +127,6 @@ footer a { font-size: inherit }
   .hero { grid-template-columns: 1fr; gap: 24px; padding: 42px 0 28px }
   .hero h1 { font-size: clamp(2.35rem,10.8vw,3.5rem) }
   .hero p { max-width: none; font-size: 1.025rem }
-  .plot { width: 83%; max-width: 300px; margin: auto }
   .section-head { padding: 28px 0 22px }
   h2 { font-size: 1.27rem }
   .section-head h2::before { margin-right: 7px }

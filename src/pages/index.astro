@@ -2,6 +2,7 @@
 import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
 import Social from '../components/Social.astro';
+import ParticlePlanet from '../components/ParticlePlanet.astro';
 import { dateLabel, excerpt, link, published, titleOf } from '../lib/writing';
 import { latest, profile } from '../lib/mastodon';
 const [entries, statuses] = await Promise.all([published(), latest()]);
@@ -13,10 +14,7 @@ const [entries, statuses] = await Promise.all([published(), latest()]);
       <p>Software developer and tinkerer. I write about code, electronics, and the occasional RC plane. When I’m away from the keyboard, I like to run.</p>
       <Social/>
     </div>
-    <div class="plot" aria-hidden="true">
-      <img src="/knot.webp" width="450" height="340" alt=""/>
-      <i></i><i></i><i></i><i></i>
-    </div>
+    <ParticlePlanet/>
   </section>
   <section>
     <div class="section-head">

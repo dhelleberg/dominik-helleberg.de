@@ -30,6 +30,10 @@ Use GitHub Actions for builds and scheduled feed refreshes. GitHub Pages is the 
 
 The requested design is dark, minimal, clean and technical. Separate content and presentation so changing the design never requires reimporting the posts. Keep the archive browsable with JavaScript off and load fonts from the site itself.
 
+On 17 December 2026 the accent changed to blue (#69b4ff). The homepage draws a rotating particle planet with Canvas 2D and a small local script. Moving the pointer pushes particles aside. Clicking or tapping sends a wave through the rings. Vertical scrolling remains available on touch screens.
+
+The animation pauses outside the viewport and in background tabs. Reduced motion keeps the planet still. The static build generates an SVG from the same geometry for visitors with JavaScript disabled. No animation library or server is required.
+
 ## Build dependencies
 
 The lockfile pins the tested dependency graph. A css-what override updates the copy under Astro's SVG optimizer to 8.1.0. Recheck the override when upgrading Astro and remove it when the optimizer uses a patched version directly.
