@@ -41,3 +41,17 @@ content:
       - { name: date, label: Date, type: date, required: true, options: { time: true } }
       - { name: draft, label: Keep as draft, type: boolean, default: false }
       - { name: source, label: Original URL (imported posts only), type: string, hidden: true }
+  - name: demos
+    label: Demos
+    type: file
+    path: src/data/demos.json
+    fields:
+      - name: demos
+        label: Demos (first three appear on the homepage)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: url, label: Demo URL, type: string, required: true, description: "Use a full https:// URL or a path starting with /." }
+          - { name: description, label: Short description, type: text, required: true }
+          - { name: image, label: Screenshot (optional), type: image }

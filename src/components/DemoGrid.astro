@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import type { Demo } from '../lib/demos';
+interface Props { items: Demo[] }
+const {items} = Astro.props;
+const previews = items.some(item => item.image);
+---
+<div class="demo-grid">
+  {items.map(({url, title, description, image}) => (
+    <a class="demo" href={url}>
+      {image && <img src={image} alt="" width="640" height="360" loading="lazy"/>}
+      {!image && previews && <div class="symbol" aria-hidden="true">&lt;/&gt;</div>}
+      <h3>{title}<Icon name={url.startsWith('/') ? 'arrow' : 'external'} size={18}/></h3>
+      <p>{description}</p>
+    </a>
+  ))}
+</div>
+<style>
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 34px 24px;
+  }
+  .demo { overflow-wrap: anywhere }
+  img, .symbol {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .symbol {
+    font: 2rem var(--mono);
+    color: var(--accent);
+    background: radial-gradient(#284361 1px, transparent 1px) center / 16px 16px, #101923;
+  }
+  .demo:hover :is(img, .symbol) { border-color: var(--accent) }
+  h3 { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+  h3 :global(svg) { flex-shrink: 0; color: var(--accent) }
+  p { color: var(--text); font-size: .94rem; line-height: 1.55; margin: 8px 0 0 }
+  @media (max-width: 720px) {
+    .demo-grid { grid-template-columns: 1fr; gap: 26px }
+    img { margin-bottom: 12px }
+    .symbol { display: none }
+  }
+</style>

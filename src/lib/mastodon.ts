@@ -17,7 +17,7 @@ export async function latest() {
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const data: Status[] = await response.json();
     return data.filter(s => s.visibility === 'public' && !s.reblog && !s.in_reply_to_id &&
-      s.url?.startsWith(profile + '/')).slice(0,5).map(s => ({
+      s.url?.startsWith(profile + '/')).slice(0,3).map(s => ({
         url: s.url,
         date: new Date(s.created_at),
         text: s.spoiler_text || convert(s.content, {

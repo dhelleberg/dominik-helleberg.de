@@ -86,7 +86,7 @@ header nav a { padding: 8px 0 }
 .meta span { color: var(--accent) }
 .meta span::before { content: '·'; margin-right: 11px; color: var(--muted) }
 .entry p, .status p { color: var(--text); letter-spacing: -.012em; line-height: 1.65; overflow-wrap: anywhere }
-.timeline { margin-top: 35px }
+.timeline ~ section { margin-top: 35px }
 .status { grid-template-columns: 134px 1fr auto; align-items: baseline; padding: 22px 0 }
 .status p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
 .status:hover p { color: var(--ink) }
@@ -153,8 +153,12 @@ footer a { font-size: inherit }
   .brand { font-size: .94rem }
   header nav { font-size: .84rem; gap: 14px }
 }
+@media (max-width: 410px) {
+  header .has-demos .feed { display: none }
+}
 @media (max-width: 365px) {
   body { width: calc(100% - 30px) }
+  header:has(.has-demos) .brand img { display: none }
   .brand { font-size: .85rem; gap: 6px }
   .brand img { width: 18px }
   header nav { gap: 10px }

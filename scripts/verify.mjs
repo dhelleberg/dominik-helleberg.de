@@ -6,7 +6,10 @@ import { parse } from 'yaml';
 
 const read = file => readFileSync(file, 'utf8');
 const cms = parse(read('.pages.yml'));
-for (const collection of cms.content) {
+const writing = cms.content.filter(entry => entry.type === 'collection');
+const catalog = cms.content.find(entry => entry.name === 'demos');
+const demos = JSON.parse(read(catalog.path)).demos ?? [];
+for (const collection of writing) {
   assert(existsSync(collection.path), collection.path);
   assert(collection.fields.some(f => f.name === 'body'));
 }
@@ -15,7 +18,7 @@ parse(read('.github/workflows/pages.yml'));
 
 const expected = new Set();
 const expectedImages = new Set();
-for (const collection of cms.content) {
+for (const collection of writing) {
   for (const file of globSync(collection.path + '/*.md')) {
     const [, metadata, ...content] = read(file).split(/^---\s*$/m);
     const data = parse(metadata);
@@ -35,9 +38,14 @@ const archive = new Set();
 const feed = new Set();
 const images = new Set();
 const files = globSync('dist/**/*.html');
+assert.equal(existsSync('dist/demos/index.html'), demos.length > 0, 'Show the catalog only when populated');
 for (const file of files) {
+  const demoLinks = [];
+  let statuses = 0;
   new Parser({
     onopentag(name, attrs) {
+      if (name === 'a' && attrs.class === 'demo') demoLinks.push(attrs.href);
+      if (name === 'a' && attrs.class === 'status') statuses++;
       if (name === 'a' && attrs.class === 'row') archive.add(attrs.href);
       if (name === 'img' && attrs.src.startsWith('/archive-media/')) images.add(attrs.src);
       for (const url of [attrs.src, attrs.href]) {
@@ -48,6 +56,16 @@ for (const file of files) {
       }
     },
   }).end(read(file));
+  if (file === 'dist/index.html') {
+    const home = read(file);
+    assert(home.indexOf('On Mastodon') < home.indexOf('Latest writing'));
+    assert.equal(home.includes('href="/demos/"'), demos.length > 0);
+    assert(statuses <= 3, 'At most three public Mastodon posts');
+    assert.deepEqual(demoLinks, demos.slice(0, 3).map(item => item.url));
+  }
+  if (file === 'dist/demos/index.html') {
+    assert.deepEqual(demoLinks, demos.map(item => item.url));
+  }
 }
 let inGuid = false;
 new Parser({

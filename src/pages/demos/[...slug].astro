@@ -1,0 +1,44 @@
+---
+import type { MarkdownInstance } from 'astro';
+import Page from '../../layouts/Page.astro';
+import DemoGrid from '../../components/DemoGrid.astro';
+import { demos, type Demo } from '../../lib/demos';
+
+export function getStaticPaths() {
+  if (!demos.length) return [];
+
+  // A local description page goes live only when its path is in the catalog.
+  const pages = import.meta.glob<MarkdownInstance<Record<string, unknown>>>('../../demo-pages/*.md');
+  const descriptions = Object.keys(pages).flatMap(file => {
+    const slug = file.split('/').pop()!.slice(0, -3);
+    const demo = demos.find(item => item.url === '/demos/' + slug + '/');
+    return demo ? [{ params: { slug }, props: { file, demo } }] : [];
+  });
+  return [{ params: { slug: undefined } }, ...descriptions];
+}
+
+interface Props { file?: string; demo?: Demo }
+const { file, demo } = Astro.props;
+const pages = import.meta.glob<MarkdownInstance<Record<string, unknown>>>('../../demo-pages/*.md');
+const Content = file ? (await pages[file]()).Content : undefined;
+---
+<Page title={demo?.title || 'Demos'} description={demo?.description}>
+  {demo && Content ? (
+    <article class="inner prose">
+      <a class="back" href="/demos/">← All demos</a>
+      <h1>{demo.title}<span>.</span></h1>
+      {demo.image && <img src={demo.image} alt=""/>}
+      <Content/>
+    </article>
+  ) : (
+    <section class="catalog">
+      <h1>Demos<span>.</span></h1>
+      <DemoGrid items={demos}/>
+    </section>
+  )}
+</Page>
+<style>
+  .catalog { margin-top: clamp(40px, 6vw, 64px) }
+  .catalog h1 { margin-bottom: 36px }
+  article :global(h2) { margin: 32px 0 12px }
+</style>

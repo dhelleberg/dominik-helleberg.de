@@ -20,7 +20,11 @@ Keep longer articles and short, optionally untitled notes in separate collection
 
 ## Display Mastodon posts only
 
-Read recent public original posts by [@_cirrus_](https://mastodon.social/@_cirrus_) at build time and link back. Exclude replies, boosts and non-public posts. Do not copy them into the archive, RSS or Git. Render plain text, respect content warnings, and make no requests to Mastodon from visitors' browsers. If fetching fails, retain the profile link. Edits and deletions appear after a refresh.
+Read the latest three public original posts by [@_cirrus_](https://mastodon.social/@_cirrus_) at build time and show them below the introduction. Exclude replies, boosts and non-public posts before applying the limit. Do not copy them into the archive, RSS or Git. Render plain text, respect content warnings, and make no requests to Mastodon from visitors' browsers. If fetching fails, retain the profile link. Edits and deletions appear after a refresh.
+
+## Demo links
+
+Keep the ordered list empty until Dominik adds links. The first three entries go on the homepage. A separate catalog holds the full list and stays out of RSS. Links can point to static descriptions, external projects or standalone demos. Loading screenshots only keeps demo scripts off the homepage. The optional draft descriptions reflect the [Pegel-Online listing](https://play.google.com/store/apps/details?id=org.cirrus.mobi.pegel) and the project READMEs linked in the [embedded draft](../src/demo-pages/embedded.md).
 
 ## Deployment defaults
 

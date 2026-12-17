@@ -1,6 +1,8 @@
 ---
 import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
+import DemoGrid from '../components/DemoGrid.astro';
+import { demos } from '../lib/demos';
 import Social from '../components/Social.astro';
 import ParticleField from '../components/ParticleField.astro';
 import { dateLabel, excerpt, link, published, titleOf } from '../lib/writing';
@@ -16,6 +18,24 @@ const [entries, statuses] = await Promise.all([published(), latest()]);
     </div>
     <ParticleField/>
   </section>
+  <section class="timeline">
+    <div class="section-head">
+      <h2>On Mastodon</h2>
+      <a href={profile}>@_cirrus_ <Icon name="external" size={15}/></a>
+    </div>
+    {statuses.map(status => <a class="status" href={status.url}>
+      <time datetime={status.date.toISOString()}>{dateLabel(status.date)}</time>
+      <p>{status.text}</p><Icon name="external" size={17}/>
+    </a>)}
+    {!statuses.length && <a class="fallback" href={profile}>Read the latest posts on Mastodon ↗</a>}
+  </section>
+  {demos.length > 0 && <section>
+    <div class="section-head">
+      <h2>Demos</h2>
+      <a href="/demos/">All demos <Icon name="arrow" size={17}/></a>
+    </div>
+    <DemoGrid items={demos.slice(0, 3)}/>
+  </section>}
   <section>
     <div class="section-head">
       <h2>Latest writing</h2>
@@ -34,16 +54,5 @@ const [entries, statuses] = await Promise.all([published(), latest()]);
         <Icon name="arrow" size={19}/>
       </a>
     })}
-  </section>
-  <section class="timeline">
-    <div class="section-head">
-      <h2>On Mastodon</h2>
-      <a href={profile}>@_cirrus_ <Icon name="external" size={15}/></a>
-    </div>
-    {statuses.map(status => <a class="status" href={status.url}>
-      <time datetime={status.date.toISOString()}>{dateLabel(status.date)}</time>
-      <p>{status.text}</p><Icon name="external" size={17}/>
-    </a>)}
-    {!statuses.length && <a class="fallback" href={profile}>Read the latest posts on Mastodon ↗</a>}
   </section>
 </Page>

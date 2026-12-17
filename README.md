@@ -1,6 +1,6 @@
 # Dominik Helleberg
 
-A portable Astro site with Markdown articles and notes, a searchable archive, RSS and five recent public Mastodon posts. See the [decision record](docs/decisions.md) and [migration report](docs/migration.md).
+A portable Astro site with Markdown articles and notes, a searchable archive, RSS and three recent public Mastodon posts. See the [decision record](docs/decisions.md) and [migration report](docs/migration.md).
 
 ## Local development
 
@@ -38,6 +38,21 @@ date: 2026-12-14T16:30:00+01:00
 
 A short update.
 ```
+
+## Adding a demo
+
+Open **Demos** in Pages CMS or edit [the catalog](src/data/demos.json). Add a title, short description, URL and an optional screenshot. A landscape screenshot works best. Use an external URL such as `https://github.com/dhelleberg` or a path beginning with `/` for a page on this site.
+
+The first three entries in list order appear between Mastodon and Latest writing. The full list is at `/demos/`. Both the navigation link and the section stay hidden while the list is empty.
+
+Two optional descriptions are ready for review in [src/demo-pages](src/demo-pages/). Add an entry with the matching URL to generate the page on the next build.
+
+| Title | URL | Suggested short description |
+| --- | --- | --- |
+| Pegel-Online | `/demos/pegel-online/` | Check river levels from more than 400 gauges across Germany on Android. |
+| Embedded projects | `/demos/embedded/` | Three ESP32 experiments with LEDs, sensors and MQTT. |
+
+For another static description, create `src/demo-pages/example.md` and add a card pointing to `/demos/example/`. The card supplies the page title and optional image. The Markdown stays out of the published site until linked. Source files are still visible to anyone who can read the repository.
 
 ## Deployment
 
