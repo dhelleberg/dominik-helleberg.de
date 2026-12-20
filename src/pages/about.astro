@@ -1,14 +1,15 @@
 ---
 import Page from '../layouts/Page.astro';
-import Social from '../components/Social.astro';
+import Icon from '../components/Icon.astro';
+import { demos } from '../lib/demos';
 ---
 <Page title="About">
   <article class="inner prose">
     <h1>About me<span>.</span></h1>
-    <p>I’m Dominik Helleberg. I started out writing software and went on to lead a development team. I’m just as interested in how people work together as I am in the things we build.</p>
-    <p>A lot of my projects start with a hobby. I’ve built a <a href="/2011/05/mobile-software-development-evolution/">tracker for runners in the Düsseldorf marathon</a>, worked on an Android remote for stage lighting, and <a href="/2016/08/28/update-mx-12-to-2-4-ghz/">upgraded the radio for my model plane</a>.</p>
-    <p>Away from the keyboard, I like running, geocaching and live music. At a concert, I’m usually paying attention to the light show too.</p>
-    <p>This site is also my playground for trying out ideas on the web. The <a href="/archive/">archive</a> brings together posts from my two earlier blogs, going back to 2007.</p>
-    <Social/>
+    <p>I’m Dominik Helleberg. I like writing software, tinkering with electronics, and making things with my 3D printer.</p>
+    <p>Sometimes I build something useful, like an app that tells me how high the Rhine is. Sometimes I just want to see if I can make a ring of LEDs flicker like a candle.</p>
+    <p>I play the drums and love live music. At concerts, I tend to watch the light show as closely as the band.</p>
+    <p>And I like to run.</p>
+    {demos.length > 0 && <a href="/demos/">Explore my demos <Icon name="arrow" size={17}/></a>}
   </article>
 </Page>

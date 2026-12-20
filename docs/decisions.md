@@ -24,6 +24,8 @@ Read the latest three public original posts by [@_cirrus_](https://mastodon.soci
 
 ## Demo links
 
+The About page uses the same first-person voice as the homepage. Its only link in the bio leads to the demo catalog. Hide it while the catalog is empty so the page never points to a missing route.
+
 Keep the ordered list empty until Dominik adds links. The first three entries go on the homepage. A separate catalog holds the full list and stays out of RSS. Links can point to static descriptions, external projects or standalone demos. Loading screenshots only keeps demo scripts off the homepage. The optional draft descriptions reflect the [Pegel-Online listing](https://play.google.com/store/apps/details?id=org.cirrus.mobi.pegel) and the project READMEs linked in the [embedded draft](../src/demo-pages/embedded.md).
 
 ## Deployment defaults
