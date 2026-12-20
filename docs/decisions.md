@@ -30,7 +30,7 @@ Keep the ordered list empty until Dominik adds links. The first three entries go
 
 ## Deployment defaults
 
-Use GitHub Actions for builds, verification, scheduled feed refreshes, and deployment to webspace over SSH. The verified `dist/` artifact is uploaded by `scripts/deploy.sh`; GitHub Pages is not used. Publishing is opt-in through `PUBLISH_SCP`: `true` enables pushes and scheduled refreshes, `manual` requires a manual dispatch, and an unset value builds without deploying. Configure the site origin, SSH credentials, and deployment path in Actions. Keep the old blog subdomain pointing at a host that redirects its dated URLs before retiring WordPress. A new hostname alone cannot preserve incoming links.
+Use GitHub Actions for builds, verification, scheduled feed refreshes, and deployment to webspace over SSH. The verified `dist/` artifact is synchronized by `scripts/deploy.sh` with content-aware `rsync` over SSH; unchanged files are skipped and remote deletions are not performed. GitHub Pages is not used. Publishing is opt-in through `PUBLISH_SCP`: `true` enables pushes and scheduled refreshes, `manual` requires a manual dispatch, and an unset value builds without deploying. Configure the site origin, SSH credentials, and deployment path in Actions. Keep the old blog subdomain pointing at a host that redirects its dated URLs before retiring WordPress. A new hostname alone cannot preserve incoming links.
 
 ## Visual direction
 

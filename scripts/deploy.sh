@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Upload only the verified build. No remote shell or deletion is required.
+# Sync only the verified build. Content checksums avoid unnecessary transfers.
 set -euo pipefail
 
 : "${SSH_HOST:?Missing SSH_HOST}" "${SSH_USER:?Missing SSH_USER}"
@@ -14,6 +14,7 @@ if [[ ! $SSH_HOST =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ||
   exit 1
 fi
 [[ -s dist/index.html && -d dist/_astro ]] || { echo 'Missing build output.' >&2; exit 1; }
+command -v rsync >/dev/null 2>&1 || { echo 'rsync is required for deployment.' >&2; exit 1; }
 
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
@@ -36,17 +37,15 @@ ASKPASS
 chmod 700 "$tmp/askpass"
 export SSH_ASKPASS="$tmp/askpass" SSH_ASKPASS_REQUIRE=force
 
-# Mastodon updates affect only the homepage. Send the homepage last.
-files=()
-if [[ ${GITHUB_EVENT_NAME:-} == schedule ]]; then
-  files+=(dist/_astro)
-else
-  for entry in dist/*; do
-    [[ $entry == dist/index.html ]] || files+=("$entry")
-  done
-fi
-scp -r -P "$SSH_PORT" -o "User=$SSH_USER" -o ConnectTimeout=15 \
-  -o "UserKnownHostsFile=$tmp/known_hosts" -o GlobalKnownHostsFile=/dev/null \
-  -o StrictHostKeyChecking=yes -o NumberOfPasswordPrompts=1 \
-  -o PreferredAuthentications=password,keyboard-interactive \
-  "${files[@]}" dist/index.html "$SSH_HOST:${DEPLOY_PATH%/}/"
+ssh_command="ssh -p $SSH_PORT -o ConnectTimeout=15 -o UserKnownHostsFile=$tmp/known_hosts -o GlobalKnownHostsFile=/dev/null -o StrictHostKeyChecking=yes -o NumberOfPasswordPrompts=1 -o PreferredAuthentications=password,keyboard-interactive"
+
+# Synchronize the complete build. Checksums avoid retransfers when Astro
+# rebuilds identical files with new timestamps. Upload the homepage last so
+# new assets are available before it references them. No remote deletion.
+rsync -a --checksum --itemize-changes \
+  -e "$ssh_command" \
+  --exclude='/index.html' \
+  dist/ "$SSH_USER@$SSH_HOST:${DEPLOY_PATH%/}/"
+rsync -a --checksum --itemize-changes \
+  -e "$ssh_command" \
+  dist/index.html "$SSH_USER@$SSH_HOST:${DEPLOY_PATH%/}/"

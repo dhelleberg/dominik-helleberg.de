@@ -56,7 +56,7 @@ For another static description, create `src/demo-pages/example.md` and add a car
 
 ## Deployment
 
-This repository can stay local until the design and content are approved. Pushing the code alone does not enable deployment. GitHub Actions builds and verifies the site on pushes to `main`, when **Build and publish** is dispatched manually, and hourly when automatic publishing is enabled. Deployment copies the verified `dist/` output to webspace over SSH.
+This repository can stay local until the design and content are approved. Pushing the code alone does not enable deployment. GitHub Actions builds and verifies the site on pushes to `main`, when **Build and publish** is dispatched manually, and hourly when automatic publishing is enabled. Deployment synchronizes the verified `dist/` output to webspace with `rsync` over SSH, using content checksums to skip unchanged files. The remote account must have `rsync` installed; remote files are not deleted.
 
 1. Use a GitHub repository with `main` as its default branch. Grant the Pages CMS GitHub App access to this repository. It reads [the configuration](.pages.yml) from its root.
 2. Configure a webspace SSH account and a dedicated deployment directory at the domain root. The templates use root-relative links, so the site must be served from the domain root rather than a project subpath. Configure the custom domain and DNS separately.
