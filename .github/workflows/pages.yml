@@ -15,8 +15,10 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'schedule' || vars.PUBLISH_PAGES == 'true'
+    if: github.event_name != 'schedule' || vars.PUBLISH_SCP == 'true'
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.site.outcome == 'success' }}
     env:
       SITE_URL: ${{ vars.SITE_URL }}
       ASTRO_TELEMETRY_DISABLED: '1'
@@ -30,22 +32,37 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm run verify
-      - uses: actions/upload-pages-artifact@v4
-        if: vars.PUBLISH_PAGES == 'true'
+      - id: site
+        uses: actions/upload-artifact@v7
+        if: >-
+          github.ref == 'refs/heads/main' &&
+          (vars.PUBLISH_SCP == 'true' ||
+          (vars.PUBLISH_SCP == 'manual' && github.event_name == 'workflow_dispatch'))
         with:
-          path: dist
+          name: website
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
 
   deploy:
     needs: build
-    if: vars.PUBLISH_PAGES == 'true'
-    permissions:
-      pages: write
-      id-token: write
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    environment: webspace
+    timeout-minutes: 15
     steps:
-      - name: Deploy static files
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: website
+          path: dist
+      - name: Upload to webspace
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: bash scripts/deploy.sh
