@@ -28,6 +28,8 @@ The About page uses the same first-person voice as the homepage. Its only link i
 
 Keep the ordered list empty until Dominik adds links. The first three entries go on the homepage. A separate catalog holds the full list and stays out of RSS. Links can point to static descriptions, external projects or standalone demos. Loading screenshots only keeps demo scripts off the homepage. The optional draft descriptions reflect the [Pegel-Online listing](https://play.google.com/store/apps/details?id=org.cirrus.mobi.pegel) and the project READMEs linked in the [embedded draft](../src/demo-pages/embedded.md).
 
+On 30 December 2026 the catalog went live with four entries: Pegel-Online, the Nazaré surf simulator, the Wiescheid miniature and the embedded IoT projects, each with a description page in `src/demo-pages/` and a screenshot in `public/uploads/`.
+
 ## Deployment defaults
 
 Use GitHub Actions for builds, verification, scheduled feed refreshes, and deployment to webspace over SSH. The verified `dist/` artifact is synchronized by `scripts/deploy.sh` with content-aware `rsync` over SSH; unchanged files are skipped and remote deletions are not performed. GitHub Pages is not used. Publishing is opt-in through `PUBLISH_SCP`: `true` enables pushes and scheduled refreshes, `manual` requires a manual dispatch, and an unset value builds without deploying. Configure the site origin, SSH credentials, and deployment path in Actions. Keep the old blog subdomain pointing at a host that redirects its dated URLs before retiring WordPress. A new hostname alone cannot preserve incoming links.

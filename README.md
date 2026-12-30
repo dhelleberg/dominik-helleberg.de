@@ -29,7 +29,7 @@ The deployable folder is `dist/`. The build can run offline after dependency ins
 3. Save. The GitHub commit starts the workflow. Use **Keep as draft** to leave an entry off the site. Draft files and uploaded photos are still accessible in a public repository and uploads are copied to the public site. Keep sensitive material offline.
 4. For longer posts, use **Articles** and add a title. The summary is optional. Do not rename published files if you want to keep their URLs.
 
-For direct edits, use `src/content/notes/` or `src/content/posts/` and put uploads in `public/uploads/`. A minimal note looks like this.
+For direct edits, use `src/content/notes/` or `src/content/posts/` and put uploads in `public/uploads/`. Keep filenames free of spaces: the site slugifies them with hyphens and `npm run verify` compares the raw filename against the generated URLs. A minimal note looks like this.
 
 ```markdown
 ---
@@ -39,20 +39,21 @@ date: 2026-12-14T16:30:00+01:00
 A short update.
 ```
 
+Articles can embed a self-hosted video from `public/uploads/` with a plain HTML tag; Markdown passes it through and `.prose video` styles it like an image.
+
+```html
+<video src="/uploads/example.mp4" controls playsinline preload="metadata" width="100%"></video>
+```
+
 ## Adding a demo
 
-Open **Demos** in Pages CMS or edit [the catalog](src/data/demos.json). Add a title, short description, URL and an optional screenshot. A landscape screenshot works best. Use an external URL such as `https://github.com/dhelleberg` or a path beginning with `/` for a page on this site.
+Open **Demos** in Pages CMS or edit [the catalog](src/data/demos.json). Add a title, short description, URL and an optional screenshot. Use an external URL such as `https://github.com/dhelleberg` or a path beginning with `/` for a page on this site.
 
 The first three entries in list order appear between Mastodon and Latest writing. The full list is at `/demos/`. Both the navigation link and the section stay hidden while the list is empty.
 
-Two optional descriptions are ready for review in [src/demo-pages](src/demo-pages/). Add an entry with the matching URL to generate the page on the next build.
+The catalog carries Pegel-Online, the Nazaré surf simulator, the Wiescheid miniature and the embedded IoT projects. Card previews live in `public/uploads/`; a landscape 16:9 image works best. Compose portrait phone screenshots into a landscape preview first, as with `pegel-online-preview.jpg`.
 
-| Title | URL | Suggested short description |
-| --- | --- | --- |
-| Pegel-Online | `/demos/pegel-online/` | Check river levels from more than 400 gauges across Germany on Android. |
-| Embedded projects | `/demos/embedded/` | Three ESP32 experiments with LEDs, sensors and MQTT. |
-
-For another static description, create `src/demo-pages/example.md` and add a card pointing to `/demos/example/`. The card supplies the page title and optional image. The Markdown stays out of the published site until linked. Source files are still visible to anyone who can read the repository.
+For a description page on this site, create `src/demo-pages/example.md` and add a catalog entry with the matching URL to generate the page on the next build. The card supplies the page title and optional header image. The Markdown stays out of the published site until linked. Source files are still visible to anyone who can read the repository.
 
 ## Deployment
 
