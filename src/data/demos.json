@@ -1,3 +1,27 @@
 {
-  "demos": []
+  "demos": [
+    {
+      "title": "Pegel-Online",
+      "url": "/demos/pegel-online/",
+      "description": "My alltime android demo-application.",
+      "image": "/uploads/pegel-online-preview.jpg"
+    },
+    {
+      "title": "Nazaré Surf Simulator",
+      "url": "/demos/nazare/",
+      "description": "A big-wave surfing simulator that runs in the browser with Three.js.",
+      "image": "/uploads/nazare-big-wave.jpg"
+    },
+    {
+      "title": "Wiescheid Miniature",
+      "url": "/demos/wiescheid/",
+      "description": "A 3D miniature of my home village, built in Blender and viewable in the browser.",
+      "image": "/uploads/wiescheid-aerial.jpg"
+    },
+    {
+      "title": "Embedded IoT",
+      "url": "/demos/embedded/",
+      "description": "ESP32 projects: a LED candle, an air quality monitor and a hands-free timer."
+    }
+  ]
 }
